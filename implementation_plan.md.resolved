@@ -1,0 +1,111 @@
+# Secure-Fetch: Repository Restructuring & Professionalization Plan
+
+This plan outlines the architecture, design patterns, and file structure changes needed to elevate the `Secure-Fetch` project into a production-ready, open-source Python Google Cloud Function project.
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> **API & Webhook Payload Formats**:
+> The existing `main.py` parses requests using `request.get_json(silent=True)` with a key `message`. However, standard Twilio webhooks deliver incoming SMS data as `application/x-www-form-urlencoded` payloads containing fields like `Body` and `From`. 
+>
+> We will design the new `sms_handler.py` to **support both formats**:
+> 1. Check for standard Twilio Form-Data (`Body` and `From`).
+> 2. Fall back to JSON payload (`message` or `Body`).
+> This ensures backward compatibility with the existing Android app/client while adding native Twilio webhook support. We will also support returning responses as either TwiML XML (for Twilio webhook) or raw text (for the Android client).
+
+---
+
+## Proposed Changes
+
+We will restructure the repository according to the requested layout:
+
+```text
+secure-fetch/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── workflows/
+│       └── ci.yml
+├── src/
+│   └── secure_fetch/
+│       ├── __init__.py
+│       ├── main.py
+│       ├── config.py
+│       ├── firestore_service.py
+│       ├── command_parser.py
+│       ├── sms_handler.py
+│       ├── responses.py
+│       └── utils.py
+├── tests/
+│   ├── __init__.py
+│   ├── test_commands.py
+│   └── test_firestore.py
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── LICENSE
+├── README.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── CHANGELOG.md
+├── PULL_REQUEST_TEMPLATE.md
+├── requirements.txt
+└── pyproject.toml
+```
+
+---
+
+### Component Details
+
+#### 1. Configuration (`src/secure_fetch/config.py`)
+- Defines a `Settings` class (using standard environment variable retrieval or `pydantic-settings` if preferred; we'll stick to a clean standard library based config or pydantic to keep it lightweight but robust).
+- Environment variables:
+  - `GCP_PROJECT_ID`: ID of the Google Cloud Project.
+  - `FIRESTORE_COLLECTION`: Collection name (default: `vault`).
+  - `TWILIO_ACCOUNT_SID`: Account SID for Twilio (optional signature verification).
+  - `TWILIO_AUTH_TOKEN`: Auth token for Twilio.
+  - `TWILIO_PHONE_NUMBER`: Twilio phone number.
+
+#### 2. Firestore Service (`src/secure_fetch/firestore_service.py`)
+- A modular `FirestoreService` class that abstracts operations:
+  - `get_data(keyword: str) -> Optional[str]`
+  - `store_data(keyword: str, value: str) -> None`
+  - `delete_data(keyword: str) -> bool`
+- Uses dependency injection (passes firestore client or initializes one dynamically with project config).
+
+#### 3. Command Parser (`src/secure_fetch/command_parser.py`)
+- Standardizes commands: `GET`, `STORE`, `DELETE`.
+- Uses a dataclass `ParsedCommand` representing the parsed command type and parameters.
+- Validates the command arguments and returns meaningful error messages or custom exceptions (e.g., `CommandParseError`, `MissingKeywordError`, `InvalidCommandError`).
+
+#### 4. Response Builder (`src/secure_fetch/responses.py`)
+- Houses standard response templates as clean constants or function templates.
+- Includes: `INVALID_COMMAND`, `GET_SUCCESS`, `GET_NOT_FOUND`, `STORE_SUCCESS`, `DELETE_SUCCESS`, `DELETE_NOT_FOUND`, `SERVER_ERROR`.
+
+#### 5. SMS Handler & Main Entrypoint (`src/secure_fetch/sms_handler.py`, `src/secure_fetch/main.py`)
+- `sms_handler.py` handles requests, extracts payloads, determines the source client (Twilio vs custom Android JSON client), runs parser, calls firestore service, handles exceptions, logs telemetry, and formats response (TwiML vs plain text).
+- `main.py` is the Google Cloud Function entrypoint calling `sms_handler.py`.
+
+#### 6. Docker & Development Configuration
+- `Dockerfile`: Multi-stage build to package the python app and run a local development server using `functions-framework` (or a lightweight Flask server wrapping the entrypoint).
+- `docker-compose.yml`: For easy local spin-up with mock environment variables.
+
+#### 7. Testing
+- Unit tests in `tests/test_commands.py` and `tests/test_firestore.py` using `pytest` and `unittest.mock`.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Run `pytest` locally to verify tests.
+- Run `black --check`, `flake8`, and `isort --check-only` to ensure code formatting matches standard guidelines.
+
+### Manual Verification
+- Verify the local server runs inside Docker using `docker compose up`.
+- Run curl commands mimicking Twilio webhooks and custom Android client payloads to ensure the function handles both properly and returns status code 200 with correct text/TwiML body.

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  secure-fetch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - GCP_PROJECT_ID=secure-fetch-dev
+      - FIRESTORE_COLLECTION=vault
+      - TWILIO_ACCOUNT_SID=ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+      - TWILIO_AUTH_TOKEN=mock_twilio_auth_token
+      - TWILIO_PHONE_NUMBER=+1234567890
+    volumes:
+      - ./src:/app/src
+    restart: always
