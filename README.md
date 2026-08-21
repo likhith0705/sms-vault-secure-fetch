@@ -6,8 +6,20 @@
   <img src="https://img.shields.io/badge/Google%20Cloud-Firestore-yellow.svg" alt="GCP Firestore" />
   <img src="https://img.shields.io/badge/Twilio-SMS-red.svg" alt="Twilio Integration" />
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
-  <img src="https://github.com/your-username/secure-fetch/actions/workflows/ci.yml/badge.svg" alt="Build Status" />
+  <a href="https://likhith0705.github.io/sms-vault-secure-fetch/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen?logo=github" alt="GitHub Pages Status" /></a>
 </p>
+
+---
+
+## 🚀 Interactive Architecture
+
+Explore the complete SMS Vault architecture interactively in your browser:
+
+👉 [**Open Interactive Architecture Dashboard →**](https://likhith0705.github.io/sms-vault-secure-fetch/)
+
+[![Interactive Architecture Map](assets/request_lifecycle_flow.png)](https://likhith0705.github.io/sms-vault-secure-fetch/)
+
+*Note: Click the diagram or the link above to view the full interactive, recruiter-grade visualization featuring custom nodes, code mappings, and animated execution lines.*
 
 ---
 
