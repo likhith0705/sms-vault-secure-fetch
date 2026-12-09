@@ -1,6 +1,7 @@
 """Unit tests for the command parser module."""
 
 import pytest
+
 from secure_fetch.command_parser import (
     CommandType,
     InvalidCommandError,
@@ -8,7 +9,6 @@ from secure_fetch.command_parser import (
     MissingValueError,
     parse_sms_body,
 )
-
 
 def test_parse_valid_get() -> None:
     """Tests that a valid GET command is parsed successfully."""
