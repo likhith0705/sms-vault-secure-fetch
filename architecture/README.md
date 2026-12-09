@@ -1,83 +1,39 @@
-# SMS Vault Architecture Visualization Dashboard
+# SMS-Vault Architecture Explorer
 
-This is a **recruiter-grade, interactive project workflow visualization** for SMS Vault. It illustrates the serverless SMS-based secure data storage architecture, detailing both the request processing lifecycle and the system infrastructure deployment patterns.
+This React Flow dashboard visualizes the **current Secure-Fetch prototype** within the broader SMS-Vault research framework. It currently contains two views: request lifecycle and deployment architecture.
 
----
+> Scope note: the dashboard does not yet visualize the planned low-connectivity transaction, offline-AI, or agricultural-information modules. Those remain research workstreams described in the root [README](../README.md) and [roadmap](../docs/ROADMAP.md).
 
-## 🚀 System Overview
+## Current prototype overview
 
-**SMS Vault** is an internet-free, serverless secure storage gateway. It allows users without mobile data or internet access to securely **STORE**, **GET**, and **DELETE** sensitive text-based data (Wi-Fi passwords, emergency backup codes, keys) inside Google Cloud Firestore using basic SMS text messages.
+Secure-Fetch accepts SMS-gateway webhook payloads or custom JSON requests, parses STORE/GET/DELETE commands, invokes a Firestore service, and returns a response. A basic phone can use the SMS path without a mobile-data plan, but the carrier, SMS gateway, and cloud backend still require network connectivity. This is SMS-accessible cloud retrieval, not fully disconnected cloud processing.
 
----
+## Technology
 
-## 🛠️ Technology Stack
+The dashboard is built with React, Vite, `@xyflow/react`, and `lucide-react`.
 
-The actual SMS Vault project is built with:
-- **Runtime**: Python 3.11
-- **Serverless Hosting**: Google Cloud Functions (2nd Gen / Cloud Run)
-- **Database**: Google Cloud Firestore (Native Mode NoSQL Document Store)
-- **SMS Gateway**: Twilio SMS API / Webhooks
-- **Client Automation**: Tasker Script / Android Webhook triggers
-- **Local Dev Sandbox**: Docker & Docker Compose, GCP Functions Framework
+The visualized backend prototype uses Python 3.11, Google Cloud Functions / Cloud Run infrastructure, Firestore, Twilio webhooks, Docker, and GitHub Actions. Refer to the root README for the verified current setup and limitations.
 
-The visualization app is built with:
-- **Core**: React 19 + Vite 8
-- **Workflow Canvas**: React Flow (`@xyflow/react`)
-- **Typography & Icons**: Inter Font (Google Fonts) & `lucide-react`
-- **Styling**: Tailwind-free glassmorphic Vanilla CSS
+## Views
 
----
+- **Request Lifecycle:** traces an incoming command through the gateway, HTTP handler, parser, Firestore service, and response formatter.
+- **Deployment Architecture:** illustrates the current prototype's development and cloud deployment components.
 
-## 🔁 Main Requests Lifecycle
+The cards provide descriptions and source references. Source links should open repository files on GitHub; they do not refer to a developer's local filesystem.
 
-When a command is received, the message follows a horizontal processing pipeline:
-1. **User (Cellular)** ➔ Sends SMS command (e.g. `STORE wifi password123`).
-2. **Twilio SMS Gateway** ➔ Receives the SMS and performs an HTTP Webhook POST to the GCF endpoint.
-3. **Tasker / Client App** ➔ Alternatively sends a direct JSON request payload to bypass Twilio.
-4. **Google Cloud Run (GCF)** ➔ Flask framework triggers the `manage_vault_android` entrypoint.
-5. **SMS Handler** (`sms_handler.py`) ➔ Detects incoming request content types, extracts payloads, and routes command body.
-6. **Command Parser** (`command_parser.py`) ➔ Validates grammar, command tokens, parameters, and extracts keyword keys and values.
-7. **Action Branches**:
-   - **STORE** ➔ Maps key-value arguments, invokes `FirestoreService.set_document(key, value)`.
-   - **GET** ➔ Invocates `FirestoreService.get_document(key)`. Returns value if found, or maps to not-found error.
-   - **DELETE** ➔ Invokes `FirestoreService.delete_document(key)`. Performs removal if existing.
-   - **Invalid Command** ➔ Catches parse exceptions and constructs help/usage text replies.
-8. **Firestore Service** (`firestore_service.py`) ➔ Triggers the GCP Firestore SDK client client.
-9. **Responses** (`responses.py`) ➔ Merges query status with success/error text templates.
-10. **TwiML Formatter** (`utils.py`) ➔ Wraps Twilio replies in TwiML XML markup. JSON clients receive plain text.
-11. **SMS Gateway / Client** ➔ Returns response to User's mobile screen.
+## Run locally
 
----
+```bash
+cd architecture
+npm install
+npm run dev
+```
 
-## 📦 Deployment Architecture
+Open the local Vite URL printed in the terminal.
 
-The secondary view highlights the cloud engineering infrastructure layout:
-- **Developer** pushes code to **GitHub**.
-- **GitHub Actions** runs CI tests and triggers compilation.
-- **Docker** packages the Python environment.
-- **gcloud CLI** deploys the container to **GCP Cloud Run** hosting.
-- **Cloud Run** maps IAM authentications to **Cloud Firestore** collections and maps incoming API requests via the public **HTTP Endpoint**.
+## Build and lint
 
----
-
-## 💻 How to Run the Visualization Locally
-
-To view and interact with this diagram on your local system, run:
-
-1. **Navigate to the architecture folder**:
-   ```bash
-   cd architecture
-   ```
-
-2. **Ensure dependencies are installed**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the local development server**:
-   ```bash
-   npm run dev
-   ```
-
-4. **Open the browser**:
-   Click on the local URL output in your terminal (usually `http://localhost:5173`) to view the interactive diagram.
+```bash
+npm run build
+npm run lint
+```
