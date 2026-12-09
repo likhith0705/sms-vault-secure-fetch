@@ -7,6 +7,7 @@ import pytest
 from secure_fetch.firestore_service import FirestoreService
 from secure_fetch.sms_handler import process_sms_request
 
+
 @pytest.fixture
 def mock_firestore_client() -> MagicMock:
     """Fixture returning a mocked Firestore client."""
@@ -15,6 +16,7 @@ def mock_firestore_client() -> MagicMock:
     client.collection.return_value = client
     client.document.return_value = client
     return client
+
 
 
 def test_firestore_get_document_success(mock_firestore_client: MagicMock) -> None:
@@ -34,6 +36,7 @@ def test_firestore_get_document_success(mock_firestore_client: MagicMock) -> Non
     mock_firestore_client.get.assert_called_once()
 
 
+
 def test_firestore_get_document_not_found(
     mock_firestore_client: MagicMock,
 ) -> None:
@@ -48,12 +51,14 @@ def test_firestore_get_document_not_found(
     assert res is None
 
 
+
 def test_firestore_set_document(mock_firestore_client: MagicMock) -> None:
     """Tests setting a document writes correct keys to firestore."""
     service = FirestoreService(client=mock_firestore_client)
     service.set_document("api_key", {"value": "abcd-1234"})
 
     mock_firestore_client.set.assert_called_once_with({"value": "abcd-1234"})
+
 
 
 def test_firestore_delete_document_exists(mock_firestore_client: MagicMock) -> None:
@@ -67,6 +72,7 @@ def test_firestore_delete_document_exists(mock_firestore_client: MagicMock) -> N
 
     assert res is True
     mock_firestore_client.delete.assert_called_once()
+
 
 
 def test_firestore_delete_document_not_exists(
@@ -84,6 +90,7 @@ def test_firestore_delete_document_not_exists(
     mock_firestore_client.delete.assert_not_called()
 
 
+
 def test_process_sms_request_get_found(mock_firestore_client: MagicMock) -> None:
     """Tests SMS processor correctly handles GET command success."""
     mock_doc = MagicMock()
@@ -96,6 +103,7 @@ def test_process_sms_request_get_found(mock_firestore_client: MagicMock) -> None
 
     assert "Data for 'test_key':" in reply
     assert "my_val" in reply
+
 
 
 def test_process_sms_request_get_not_found(
