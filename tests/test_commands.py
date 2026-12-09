@@ -1,6 +1,7 @@
 """Unit tests for the command parser module."""
 
 import pytest
+
 from secure_fetch.command_parser import (
     CommandType,
     InvalidCommandError,

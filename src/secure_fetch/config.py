@@ -7,6 +7,7 @@ Supports local development by loading from a `.env` file if present.
 import os
 from dataclasses import dataclass
 from typing import Optional
+
 from dotenv import load_dotenv
 
 # Load environment variables from .env file if it exists (for local development)

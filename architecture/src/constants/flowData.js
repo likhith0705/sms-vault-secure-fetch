@@ -63,7 +63,7 @@ export const requestLifecycleNodes = [
       technology: 'Google Cloud Run / Python 3.11',
       responsibility: 'Handles request scaling, container hosting, and runtime logging.',
       source: 'src/secure_fetch/main.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/main.py#L14',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/main.py#L14',
       color: '#f59e0b'
     }
   },
@@ -78,9 +78,9 @@ export const requestLifecycleNodes = [
       subtitle: 'Request Router',
       description: 'Extracts message body, detects client type (Twilio Form vs custom JSON), and determines response formatting.',
       technology: 'Python (Flask Request)',
-      responsibility: 'Authenticates and redirects payloads to the command parsing engine.',
+      responsibility: 'Routes parsed request content to the command parser. Sender authentication and Twilio signature validation are not implemented in this handler yet.',
       source: 'src/secure_fetch/sms_handler.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/sms_handler.py#L80',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/sms_handler.py#L80',
       color: '#8b5cf6'
     }
   },
@@ -99,7 +99,7 @@ export const requestLifecycleNodes = [
       technology: 'Python Dataclasses & Enums',
       responsibility: 'Extracts commands (GET, STORE, DELETE) and validates keywords.',
       source: 'src/secure_fetch/command_parser.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/command_parser.py#L45',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/command_parser.py#L45',
       color: '#8b5cf6'
     }
   },
@@ -118,7 +118,7 @@ export const requestLifecycleNodes = [
       technology: 'Python Command Engine',
       responsibility: 'Formats payloads for database creation/updates.',
       source: 'src/secure_fetch/command_parser.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/command_parser.py#L85',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/command_parser.py#L85',
       color: '#3b82f6'
     }
   },
@@ -135,7 +135,7 @@ export const requestLifecycleNodes = [
       technology: 'Python Command Engine',
       responsibility: 'Prepares retrieval request for the Firestore client.',
       source: 'src/secure_fetch/command_parser.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/command_parser.py#L68',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/command_parser.py#L68',
       color: '#10b981'
     }
   },
@@ -152,7 +152,7 @@ export const requestLifecycleNodes = [
       technology: 'Python Command Engine',
       responsibility: 'Prepares deletion request for the Firestore client.',
       source: 'src/secure_fetch/command_parser.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/command_parser.py#L72',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/command_parser.py#L72',
       color: '#ef4444'
     }
   },
@@ -169,7 +169,7 @@ export const requestLifecycleNodes = [
       technology: 'Python Exception Handling',
       responsibility: 'Generates error summaries and commands instructions.',
       source: 'src/secure_fetch/responses.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/responses.py#L22',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/responses.py#L22',
       color: '#f59e0b'
     }
   },
@@ -188,7 +188,7 @@ export const requestLifecycleNodes = [
       technology: 'Google Cloud Firestore SDK',
       responsibility: 'Translates parsed logic into actual database operations.',
       source: 'src/secure_fetch/firestore_service.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/firestore_service.py#L15',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/firestore_service.py#L15',
       color: '#ec4899'
     }
   },
@@ -203,7 +203,7 @@ export const requestLifecycleNodes = [
       subtitle: 'Vault Collection',
       description: 'Cloud Firestore Serverless database containing key-value pairings within the "vault" collection.',
       technology: 'GCP Serverless Firestore',
-      responsibility: 'Persists and secures user credentials/variables.',
+      responsibility: 'Persists prototype text values in Firestore; production confidentiality and per-user access isolation are not established by this service alone.',
       source: 'GCP NoSQL Collection',
       color: '#ec4899'
     }
@@ -223,7 +223,7 @@ export const requestLifecycleNodes = [
       technology: 'Python String Formatting',
       responsibility: 'Builds user-friendly output strings.',
       source: 'src/secure_fetch/responses.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/responses.py',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/responses.py',
       color: '#14b8a6'
     }
   },
@@ -240,7 +240,7 @@ export const requestLifecycleNodes = [
       technology: 'Python (xml.sax.saxutils)',
       responsibility: 'Formats outputs for Twilio parsing compatibility.',
       source: 'src/secure_fetch/utils.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/utils.py#L32',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/utils.py#L32',
       color: '#14b8a6'
     }
   },
@@ -257,7 +257,7 @@ export const requestLifecycleNodes = [
       technology: 'HTTP Content-Type: text/plain',
       responsibility: 'Enables simple terminal/Android client compatibility.',
       source: 'src/secure_fetch/sms_handler.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/sms_handler.py#L148',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/sms_handler.py#L148',
       color: '#14b8a6'
     }
   }
@@ -475,7 +475,7 @@ export const deploymentNodes = [
       technology: 'GitHub Actions / CI Workflow',
       responsibility: 'Builds, runs quality tests, and deploys packages on branch merges.',
       source: '.github/workflows/ci.yml',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/.github/workflows/ci.yml',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/.github/workflows/ci.yml',
       color: '#8b5cf6'
     }
   },
@@ -492,7 +492,7 @@ export const deploymentNodes = [
       technology: 'Docker / gcloud CLI',
       responsibility: 'Packages service for uniform container execution in serverless targets.',
       source: 'Dockerfile, docker-compose.yml',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/Dockerfile',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/Dockerfile',
       color: '#8b5cf6'
     }
   },
@@ -509,7 +509,7 @@ export const deploymentNodes = [
       technology: 'Python 3.11 Runtime / Cloud Run Serverless',
       responsibility: 'Hosts the Python endpoint and executes command parsers and database queries.',
       source: 'src/secure_fetch/main.py',
-      sourceLink: 'file:///d:/sms-vault-secure-fetch/src/secure_fetch/main.py',
+      sourceLink: 'https://github.com/likhith0705/sms-vault-secure-fetch/blob/main/src/secure_fetch/main.py',
       color: '#f59e0b'
     }
   },
@@ -524,7 +524,7 @@ export const deploymentNodes = [
       subtitle: 'Serverless database',
       description: 'Stores key-value document entries inside vault collection.',
       technology: 'GCP Firestore NoSQL',
-      responsibility: 'Provides schema-less, low-latency, highly secure database records storage.',
+      responsibility: 'Provides document storage and retrieval; security depends on project configuration and application-level access controls.',
       source: 'GCP Firestore console',
       color: '#ec4899'
     }

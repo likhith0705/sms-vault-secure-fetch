@@ -1,6 +1,6 @@
-# Contributing to Secure-Fetch
+# Contributing to SMS-Vault
 
-Thank you for your interest in contributing to Secure-Fetch! We welcome contributions from developers of all skill levels. By contributing to this project, you help make it better for everyone.
+Thank you for your interest in contributing to SMS-Vault, an offline-first digital infrastructure research framework. The current executable component is Secure-Fetch; other pillars are research directions until implemented and tested. We welcome contributions from developers of all skill levels. Contributions can improve the existing prototype, review research assumptions, add tests, or help develop validated low-connectivity components.
 
 ---
 

@@ -1,350 +1,238 @@
-# Secure-Fetch
+# SMS-Vault
+## Unified Offline-First Digital Infrastructure Framework
+
+<p align="center"><strong>Making essential digital services accessible beyond continuous internet connectivity.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-blue.svg" alt="Python Version" />
-  <img src="https://img.shields.io/badge/Google%20Cloud-Functions-orange.svg" alt="GCP Cloud Functions" />
-  <img src="https://img.shields.io/badge/Google%20Cloud-Firestore-yellow.svg" alt="GCP Firestore" />
-  <img src="https://img.shields.io/badge/Twilio-SMS-red.svg" alt="Twilio Integration" />
-  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
-  <a href="https://likhith0705.github.io/sms-vault-secure-fetch/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen?logo=github" alt="GitHub Pages Status" /></a>
+<img src="https://img.shields.io/badge/Research-Active-blue" alt="Research status" />
+<img src="https://img.shields.io/badge/Current%20prototype-Secure--Fetch-green" alt="Current prototype" />
+<img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python 3.11" />
+<img src="https://img.shields.io/badge/Google%20Cloud-Functions-orange" alt="Google Cloud Functions" />
+<img src="https://img.shields.io/badge/Firestore-Database-yellow" alt="Firestore" />
+<img src="https://img.shields.io/badge/SMS-Twilio-red" alt="Twilio" />
+<img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
 </p>
 
----
+SMS-Vault is an open-source research initiative exploring how digital services can remain useful when mobile internet is unavailable, unreliable, expensive, or inaccessible. It brings together low-bandwidth communication, offline-capable computing, secure request handling, and synchronization research under one modular framework.
 
-## 🚀 Interactive Architecture
-
-Explore the complete SMS Vault architecture interactively in your browser:
-
-👉 [**Open Interactive Architecture Dashboard →**](https://likhith0705.github.io/sms-vault-secure-fetch/)
-
-[![Interactive Architecture Map](assets/request_lifecycle_flow.png)](https://likhith0705.github.io/sms-vault-secure-fetch/)
-
-*Note: Click the diagram or the link above to view the full interactive, recruiter-grade visualization featuring custom nodes, code mappings, and animated execution lines.*
+**The repository currently contains an SMS-based cloud data retrieval prototype (Secure-Fetch).** Offline transaction workflows, local/offline AI, and agricultural information services are research directions—not implemented or production-ready capabilities.
 
 ---
 
-## 📖 Overview
+## Why SMS-Vault?
 
-**Secure-Fetch** is an SMS-based cloud data retrieval system. It allows users to **STORE**, **GET**, and **DELETE** personal text data (such as passwords, Wi-Fi credentials, addresses, or keys) from Google Cloud Firestore by sending simple SMS commands. 
+Many essential digital services assume a smartphone, mobile data, and continuous connectivity. That assumption excludes people using basic feature phones, living in low-connectivity regions, or facing expensive and unreliable data access.
 
-No mobile internet or data package is required on the user's phone, making it highly reliable for remote areas, low-connectivity zones, or offline situations.
+SMS-Vault investigates a different design principle: essential digital workflows should degrade gracefully when connectivity is limited, and should not require a smartphone data connection for every interaction.
+
+**Important distinction:** SMS can provide a low-bandwidth communication path from basic phones, but it is not itself an internet-free backend. SMS delivery still depends on cellular network availability, a carrier/SMS gateway, and—when cloud processing is used—a reachable backend. Truly disconnected operation requires local processing, durable queues, or later synchronization.
+
+## Research pillars
+
+| Pillar | Research focus | Current status |
+|---|---|---|
+| **1. Secure low-connectivity transactions** | Idempotent requests, authentication, transaction state, replay protection, signed receipts, and reconciliation after connectivity returns. | Research / planned |
+| **2. Offline and SMS-mediated AI** | Local inference with compact models on capable devices; SMS interfaces to remote AI services where a gateway connection exists; concise multilingual responses. | Research / planned |
+| **3. Agricultural information access** | Basic-phone access to crop/commodity prices, mandi information, market locations, and regional-language guidance using verified data sources. | Research / planned |
+| **Foundation: Secure-Fetch** | SMS commands to store, retrieve, and delete text data through a cloud backend. | Prototype in this repository |
+
+### Design principles
+
+- **Connectivity-aware:** distinguish fully offline operation, intermittent connectivity, and SMS-only user access.
+- **Modular:** keep transport, identity, storage, domain logic, and synchronization separable.
+- **Security-first:** minimize sensitive data, authenticate requests, protect integrity, and make threat models explicit.
+- **Inclusive:** consider basic keypad phones, low literacy, low bandwidth, and regional languages.
+- **Evidence-led:** label prototypes, experiments, and proposed capabilities honestly.
+- **Open source:** document decisions and make components reusable by other developers and researchers.
 
 ---
 
-## 🎨 System Architecture & Diagrams
+## Current implementation: Secure-Fetch
 
-### ASCII Architecture
+Secure-Fetch is the initial SMS-to-cloud data retrieval prototype in SMS-Vault. It accepts command messages and performs basic data operations against Google Cloud Firestore.
+
+### Supported commands
+
+| Command | Purpose | Example |
+|---|---|---|
+| `STORE <keyword> <value>` | Store or replace a text value | `STORE wifi home_password` |
+| `GET <keyword>` | Retrieve a stored value | `GET wifi` |
+| `DELETE <keyword>` | Delete a stored value | `DELETE wifi` |
+
+### Current request path
 
 ```text
-+----------------+          SMS Text           +----------------------+
-|  Mobile Phone  | ==========================> |  Twilio Webhook API  |
-| (No Internet)  | <========================== |                      |
-+----------------+         TwiML Reply         +----------------------+
-                                                          ||
-                                                          || HTTP POST (Payload)
-                                                          \/
-+-----------------------+   Read/Write doc    +----------------------+
-| Google Cloud Database | <=================> | Google Cloud Function|
-| (Firestore Document)  |                     |  (Secure-Fetch App)  |
-+-----------------------+                     +----------------------+
+Basic phone
+   | SMS (no mobile-data plan required on the handset)
+   v
+Carrier network / SMS gateway (Twilio)
+   | HTTPS webhook
+   v
+Secure-Fetch HTTP handler (Python)
+   | CRUD operation
+   v
+Google Cloud Firestore
+   |
+   v
+SMS response via gateway -> phone
 ```
 
-### Deployment Architecture
+This flow removes the need for mobile data on the handset, but the gateway and cloud backend still require network connectivity. Describe it as **SMS-accessible / low-connectivity**, not as a fully disconnected cloud system.
 
-```mermaid
-graph TD
-    subgraph User Realm
-        Phone["📱 Mobile Device"]
-    end
+### Interactive architecture
 
-    subgraph Twilio Cloud
-        TwilioAPI["📞 Twilio SMS Gateway"]
-    end
+[**Open the existing interactive architecture dashboard**](https://likhith0705.github.io/sms-vault-secure-fetch/)
 
-    subgraph Google Cloud Platform
-        subgraph Cloud Run Environment
-            GCF["⚡ Cloud Function <br> (Python 3.11 Runtime)"]
-        end
-        subgraph Serverless Database
-            Firestore[("🗄️ GCP Firestore <br> Vault Collection")]
-        end
-    end
+![Secure-Fetch request lifecycle](assets/request_lifecycle_flow.png)
 
-    Phone -- "Sends SMS Command" --> TwilioAPI
-    TwilioAPI -- "Triggers HTTP Webhook" --> GCF
-    GCF -- "Perform CRUD operations" --> Firestore
-    GCF -- "Replies with TwiML XML" --> TwilioAPI
-    TwilioAPI -- "Delivers SMS Reply" --> Phone
-```
+The current implementation includes:
+- Twilio form-encoded webhook parsing and custom JSON payload parsing.
+- A command parser for STORE, GET, and DELETE.
+- A Firestore service abstraction for document operations.
+- Plain-text responses for custom clients and TwiML responses for Twilio requests.
+- Unit tests using mocked Firestore behavior.
+- Docker-based local development and GitHub Actions workflows.
 
-### Sequence Flow Diagram
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Mobile Phone User
-    participant Twilio as Twilio Webhook
-    participant GCF as Google Cloud Function
-    participant DB as Cloud Firestore
-
-    User->>Twilio: Sends SMS (e.g., "STORE wifi pass123")
-    Twilio->>GCF: POST Request (urlencoded Form Data)
-    Note over GCF: Configures Settings & <br> Parses incoming payload
-    GCF->>GCF: command_parser parses "STORE", "wifi", "pass123"
-    alt Command Valid
-        GCF->>DB: set_document("wifi", {"value": "pass123"})
-        DB-->>GCF: Success acknowledgment
-        GCF-->>Twilio: HTTP 200 with XML (TwiML "Success! Data stored.")
-    else Parsing / Missing Params Error
-        GCF-->>Twilio: HTTP 200 with XML (TwiML "Error details & Usage help")
-    end
-    Twilio-->>User: Delivers reply SMS
-```
-
-### Operation Execution Flowchart
-
-```mermaid
-flowchart TD
-    Start([Incoming Request Received]) --> Auth[Parse Request Payload]
-    Auth --> IsTwilio{Is Request from Twilio?}
-    
-    IsTwilio -- Yes --> ParseCmd[Extract message body from Form Body]
-    IsTwilio -- No --> ParseJSON[Extract message body from JSON payload]
-    
-    ParseCmd --> ExecParse[Parse using command_parser]
-    ParseJSON --> ExecParse
-    
-    ExecParse --> Valid{IsValid Command?}
-    
-    Valid -- No (Command Error) --> ErrorMsg[Construct syntax error reply]
-    Valid -- Yes --> RunOp{Command Type?}
-    
-    RunOp -- GET --> GetDoc[Fetch keyword from Firestore]
-    GetDoc --> Found{Exists?}
-    Found -- Yes --> SuccessGet[Return Document Value]
-    Found -- No --> NotFoundGet[Return Key Not Found message]
-    
-    RunOp -- STORE --> SaveDoc[Write value to Firestore]
-    SaveDoc --> SuccessSave[Return Success message]
-    
-    RunOp -- DELETE --> DelDoc[Delete document from Firestore]
-    DelDoc --> DelFound{Exists & Deleted?}
-    DelFound -- Yes --> SuccessDel[Return Deletion message]
-    DelFound -- No --> NotFoundDel[Return Deletion Error message]
-    
-    ErrorMsg & SuccessGet & NotFoundGet & SuccessSave & SuccessDel & NotFoundDel --> FormatReply{Format Response}
-    
-    FormatReply -- Twilio Client --> XmlReply[Wrap in TwiML XML Response]
-    FormatReply -- Custom Client --> RawReply[Return raw text string]
-    
-    XmlReply & RawReply --> End([Return HTTP 200 Response])
-```
+**Security note:** Do not use the current prototype to store production passwords, financial credentials, or other high-sensitivity secrets. Review [the security model](docs/SECURITY_MODEL.md). The inspected request handler does not itself demonstrate Twilio signature validation or sender-scoped authorization; these must be addressed before handling sensitive data.
 
 ---
 
-## ⚡ Features
+## Proposed architecture
 
-- **Internet-Free Retrieval**: Fetch, store, and manage variables using native SMS capabilities.
-- **Dual Client Payload Parsing**:
-  - Automatically parses standard Twilio urlencoded webhooks (`Body`/`From`).
-  - Supports custom JSON requests (e.g. `{"message": "GET key"}`) from Android or client integrations.
-- **Dedicated Database Layer**: Isolated `FirestoreService` decoupling CRUD queries from handlers.
-- **Robust Syntax Parser**: Regularized command parser that verifies argument count and values.
-- **Detailed Logging**: Logs incoming payloads, service operations, errors, and system warnings to standard output (highly integrated with Google Cloud Logging).
-- **Environment Driven**: Isolated configuration file loading values dynamically using `.env`.
-- **Full Test Suite**: Fully automated test coverage with mocked Firestore engine.
-- **Containerized Development**: Local testing using Docker & Docker Compose setup.
+The long-term framework is organized around reusable layers. This is a target architecture for research and gradual implementation; not every layer exists in the current codebase.
+
+```mermaid
+flowchart TB
+    U["User devices: keypad phones, smartphones, edge devices"]
+    T["Transport adapters: SMS, local network, BLE, intermittent internet"]
+    I["Identity, authentication and request integrity"]
+    C["Core services: command routing, policy, data model"]
+    Q["Durable queue, idempotency and synchronization"]
+    D["Storage adapters: local store and cloud store"]
+    M["Domain modules"]
+    U --> T --> I --> C --> Q --> D
+    C --> M
+    M --> TX["Low-connectivity transaction research"]
+    M --> AI["Offline / SMS-mediated AI research"]
+    M --> AG["Agricultural information research"]
+    M --> SF["Secure-Fetch prototype"]
+```
+
+Architecture goals to investigate:
+1. Pluggable transports that do not couple domain logic to one SMS provider.
+2. Explicit online, intermittent, SMS-mediated, and fully offline operating modes.
+3. Request identifiers, idempotency keys, expiry, and replay protection for safe retries.
+4. Durable local queues and reconciliation policies for eventual synchronization.
+5. Clear trust boundaries between devices, carriers, gateways, cloud services, and data providers.
 
 ---
 
-## 🛠️ Technology Stack
+## Research roadmap
 
-- **Runtime**: Python 3.11
-- **Deployment Platform**: Google Cloud Functions (2nd Gen)
-- **Database**: Google Cloud Firestore (Serverless Native mode)
-- **Messaging Gateway**: Twilio SMS API
-- **Local Sandbox**: Docker, Docker Compose, Google Functions Framework
-- **Testing**: Pytest, Pytest-Mock
-- **Linter & Formatter**: Black, Flake8, isort
+See [docs/ROADMAP.md](docs/ROADMAP.md) for milestones and [docs/RESEARCH.md](docs/RESEARCH.md) for research questions and evaluation criteria.
+
+| Workstream | Near-term investigation | Planned evidence |
+|---|---|---|
+| Secure low-connectivity transactions | Threat model, signed requests/receipts, idempotency, duplicate handling, reconciliation | Protocol specification, failure-mode tests, reference prototype |
+| Offline AI | Select target hardware, benchmark compact/quantized models, compare local inference with SMS-to-gateway workflows | Reproducible latency, memory, and quality benchmarks |
+| Agricultural intelligence | Identify authoritative market-price sources, freshness and licensing constraints, SMS command design, regional-language usability | Data-source assessment and validated pilot |
+| Core framework | Define transport interfaces, queue semantics, sync contracts, security boundaries | Architecture decisions and tested interfaces |
+
+### Scope distinctions that matter
+
+- **SMS-mediated AI is not offline AI:** a basic phone can send an SMS without mobile data, but a cloud model still needs a reachable gateway/backend.
+- **Offline transactions need careful limits:** a disconnected device cannot independently confirm the latest remote balance or prevent all double-spend scenarios. Research must define which operations can be queued, authorized, capped, or finalized later.
+- **Market information must be timestamped:** crop prices should identify market, commodity, unit, source, and last-updated time. Stale data must never be presented as live.
+- **Offline means local capability:** a genuinely offline AI workflow requires a model and required data to be available on the local device or nearby edge hardware.
 
 ---
 
-## 📂 Folder Structure
+## Repository structure
 
 ```text
-secure-fetch/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   └── feature_request.md
-│   └── workflows/
-│       └── ci.yml
-├── src/
-│   └── secure_fetch/
-│       ├── __init__.py
-│       ├── main.py
-│       ├── config.py
-│       ├── firestore_service.py
-│       ├── command_parser.py
-│       ├── sms_handler.py
-│       ├── responses.py
-│       └── utils.py
-├── tests/
-│   ├── test_commands.py
-│   └── test_firestore.py
-├── .env.example
-├── .gitignore
+.
+├── .github/                 # Issue templates and CI workflows
+├── assets/                  # Existing architecture images
+├── architecture/            # Existing interactive architecture dashboard
+├── docs/                    # Research vision, architecture, roadmap, security
+├── src/secure_fetch/        # Current Secure-Fetch implementation
+├── tests/                   # Current unit tests
+├── main.py                  # Existing deployment entry point
+├── pyproject.toml
+├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
-├── LICENSE
-├── README.md
 ├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
-├── CHANGELOG.md
-├── PULL_REQUEST_TEMPLATE.md
-├── requirements.txt
-└── pyproject.toml
+└── README.md
 ```
 
----
+Research module directories will be introduced when there are concrete interfaces and executable prototypes to place in them; empty placeholder packages are intentionally avoided.
 
-## ⚙️ Installation & Local Setup
+## Getting started with the current prototype
 
-### Prerequisite
-Ensure you have the following installed:
+### Requirements
 - Python 3.11+
-- Docker & Docker Compose
+- Docker and Docker Compose (optional)
+- Google Cloud project with Firestore configured for cloud integration tests
+- Twilio account and an SMS-enabled number for end-to-end SMS testing
 
-### 1. Clone the repository
+### Setup
+
 ```bash
-git clone https://github.com/your-username/secure-fetch.git
-cd secure-fetch
+git clone https://github.com/likhith0705/sms-vault-secure-fetch.git
+cd sms-vault-secure-fetch
+
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+pip install -e ".[dev]"
 ```
 
-### 2. Configure Environment Variables
-Copy the `.env.example` template:
+Configure environment variables using `.env.example`. Do not commit credentials, service-account keys, phone numbers, or real user data.
+
+### Run locally
+
 ```bash
-cp .env.example .env
-```
-Update `.env` with your Firestore configuration, project IDs, and Twilio parameters.
-
-### 3. Run Locally with Docker
-You can easily spin up the functions framework inside Docker to test webhooks locally:
-```bash
-docker compose up --build
-```
-This runs a local server listening at `http://localhost:8080`.
-
-### 4. Direct Local Setup (Virtual Environment)
-```bash
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
-
-# Install with development dependencies
-pip install -e .[dev]
-
-# Start server locally
 functions-framework --target=manage_vault_android --source=src/secure_fetch/main.py --port=8080 --debug
 ```
 
----
-
-## 🧪 Testing
-
-We use `pytest` for unit testing. You can run all test suites locally:
+Or use Docker:
 
 ```bash
-# Run pytest with stdout logs enabled
-pytest -v
+docker compose up --build
 ```
 
-To run formatting and lint checks:
+### Run tests and checks
+
 ```bash
-# Black
+pytest -v
 black --check src/ tests/
-
-# isort
 isort --check-only src/ tests/
-
-# Flake8
 flake8 src/ tests/ --max-line-length=88 --extend-ignore=E203
 ```
 
----
+Local unit tests use mocks; passing them does not prove that a live Twilio or Firestore deployment is correctly configured.
 
-## 🚀 Deployment Guide
+## Security
 
-### Google Cloud Firestore Setup
-1. Open the [Google Cloud Console](https://console.cloud.google.com).
-2. Create or select a Google Cloud Project.
-3. Search for **Firestore** and click **Create Database**.
-4. Choose **Native Mode** and select your preferred region.
-5. Create a collection named `vault` (or customize via `FIRESTORE_COLLECTION` in environment settings).
+Security is a core research requirement, not a feature to add at the end. Before using this for real users or sensitive data, the project needs verified webhook signatures, sender identity and authorization, per-user data isolation, rate limits, abuse controls, safe logging, encryption/key-management decisions, and documented recovery behavior.
 
-### Google Cloud Function Deployment
-To deploy the Python function to GCP Cloud Functions, use the following `gcloud` command from the repository root:
+Report vulnerabilities privately using the contact route in [SECURITY.md](SECURITY.md). Do not publish secrets or exploit details in public issues.
 
-```bash
-gcloud functions deploy secure-fetch-sms \
-    --gen2 \
-    --runtime=python311 \
-    --region=us-central1 \
-    --trigger-http \
-    --allow-unauthenticated \
-    --entry-point=manage_vault_android \
-    --source=. \
-    --set-env-vars FIRESTORE_COLLECTION=vault,GCP_PROJECT_ID=your-gcp-project-id
-```
+## Contributing
 
-### Twilio Configuration
-1. Log in to your [Twilio Console](https://www.twilio.com/console).
-2. Purchase/obtain a Twilio Phone Number.
-3. Navigate to **Phone Numbers > Active Numbers > [Your Phone Number]**.
-4. Scroll down to the **Messaging** section.
-5. Under **A Message Comes In**, select **Webhook** and paste your deployed Google Cloud Function URL.
-6. Set the HTTP method to **HTTP POST**.
-7. Click **Save**.
+Contributions are welcome in documentation, threat modeling, architecture review, tests, transport adapters, offline experimentation, and agricultural data-source evaluation.
 
----
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), review open issues, and include tests or reproducible evidence for implementation changes. Research proposals should state assumptions, limitations, evaluation criteria, and whether the work is a concept, experiment, or working implementation.
 
-## 📲 Usage Examples
+## Project status
 
-To use the service, send an SMS message to your Twilio number with one of the following commands:
+SMS-Vault is an evolving independent open-source research project. Secure-Fetch is the current prototype. The other pillars are research objectives and may change as experiments, feasibility studies, and community feedback provide evidence.
 
-### 1. Store Data
-**Command:** `STORE <keyword> <value>`
-- **SMS Sent:** `STORE wifi home_password_99!`
-- **Response:** `Success! Data for 'wifi' has been stored.`
+## License
 
-### 2. Retrieve Data
-**Command:** `GET <keyword>`
-- **SMS Sent:** `GET wifi`
-- **Response:** `Data for 'wifi': home_password_99!`
-
-### 3. Delete Data
-**Command:** `DELETE <keyword>`
-- **SMS Sent:** `DELETE wifi`
-- **Response:** `Success! Data for 'wifi' has been deleted.`
-
----
-
-## 🗺️ Roadmap & Future Improvements
-
-- [ ] **Twilio Signature Verification**: Validate incoming requests to ensure they originate from Twilio.
-- [ ] **Multi-user Isolation**: Add user phone number authentication to restrict vault operations per sender.
-- [ ] **Encrypted Storage**: Encrypt the data payloads using AES-256 before writing to Firestore.
-- [ ] **Command Aliasing**: Support shorter abbreviations (`S`, `G`, `D`).
-
----
-
-## 🤝 Contributing
-
-We welcome pull requests! Please read our [Contributing Guidelines](CONTRIBUTING.md) to get started.
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Released under the [MIT License](LICENSE).

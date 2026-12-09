@@ -1,7 +1,9 @@
 """Unit tests for FirestoreService and SMS Handler database routing."""
 
 from unittest.mock import MagicMock
+
 import pytest
+
 from secure_fetch.firestore_service import FirestoreService
 from secure_fetch.sms_handler import process_sms_request
 
