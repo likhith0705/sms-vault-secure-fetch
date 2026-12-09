@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "secure-fetch"
 version = "1.0.0"
-description = "Secure-Fetch is an SMS-based cloud data retrieval system."
+description = "SMS-Vault explores offline-first digital infrastructure for secure low-connectivity transactions, offline and SMS-mediated AI, and agricultural information access."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
