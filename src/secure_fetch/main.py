@@ -4,6 +4,7 @@ Defines the HTTP handler for incoming SMS events and sets up global logging.
 """
 
 from typing import Any, Dict, Tuple
+
 from secure_fetch.sms_handler import handle_sms_request
 from secure_fetch.utils import setup_logging
 
