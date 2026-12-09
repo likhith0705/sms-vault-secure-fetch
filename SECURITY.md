@@ -1,20 +1,23 @@
 # Security Policy
 
+## Scope
+
+The current executable component is Secure-Fetch, an SMS-to-cloud text retrieval prototype. SMS-Vault's offline transaction, offline AI, and agricultural information workstreams are research directions and should not be treated as production-ready services.
+
 ## Supported Versions
 
-We actively support and patch security issues on the following versions:
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+| Version | Support |
+| --- | --- |
+| 1.0.x | Security reports accepted |
 
 ## Reporting a Vulnerability
 
-We take security seriously. If you discover a security vulnerability within Secure-Fetch, please follow these steps to report it:
+Please do not open a public issue for an unpatched vulnerability or include exploit details, credentials, phone numbers, or personal data in a public discussion.
 
-1. **Do not open a public GitHub issue**.
-2. Email your report directly to the security team or project maintainers.
-3. Include detailed descriptions of the vulnerability, potential impact, and instructions on how to replicate or exploit it.
+Use GitHub's private vulnerability reporting feature for this repository when available. Otherwise, contact the maintainer privately using the contact options on the repository owner's GitHub profile.
 
-We will acknowledge receipt of your vulnerability report within 48 hours and work with you to resolve and release a patch in a timely manner.
+Include the affected component, potential impact, reproducible steps, and any suggested mitigation. Please allow maintainers reasonable time to investigate before public disclosure.
+
+## Deployment Warning
+
+The current prototype should not be used to store production passwords, financial credentials, recovery codes, or other high-sensitivity secrets. Review [the security model and known gaps](docs/SECURITY_MODEL.md) before deploying or extending the system.
