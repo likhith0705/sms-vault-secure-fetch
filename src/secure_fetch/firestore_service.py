@@ -6,7 +6,9 @@ Handles logging and clean exception parsing.
 
 import logging
 from typing import Any, Dict, Optional
+
 from google.cloud import firestore
+
 from secure_fetch.config import settings
 
 logger = logging.getLogger(__name__)
