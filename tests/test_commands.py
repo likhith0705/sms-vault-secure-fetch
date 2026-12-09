@@ -19,14 +19,12 @@ def test_parse_valid_get() -> None:
     assert parsed.value is None
 
 
-
 def test_parse_valid_get_case_insensitive() -> None:
     """Tests that command parsing is case-insensitive."""
     parsed = parse_sms_body("get WiFi")
     assert parsed.command_type == CommandType.GET
     assert parsed.keyword == "WiFi"
     assert parsed.value is None
-
 
 
 def test_parse_valid_store() -> None:
@@ -37,14 +35,12 @@ def test_parse_valid_store() -> None:
     assert parsed.value == "root123!"
 
 
-
 def test_parse_store_with_multi_word_value() -> None:
     """Tests that STORE command merges all trailing words into value."""
     parsed = parse_sms_body("STORE message hello world secure fetch")
     assert parsed.command_type == CommandType.STORE
     assert parsed.keyword == "message"
     assert parsed.value == "hello world secure fetch"
-
 
 
 def test_parse_valid_delete() -> None:
@@ -55,13 +51,11 @@ def test_parse_valid_delete() -> None:
     assert parsed.value is None
 
 
-
 def test_parse_invalid_command() -> None:
     """Tests that an unrecognized command raises InvalidCommandError."""
     with pytest.raises(InvalidCommandError) as exc_info:
         parse_sms_body("UPDATE key value")
     assert "Unrecognized command" in str(exc_info.value)
-
 
 
 def test_parse_empty_message() -> None:
@@ -72,7 +66,6 @@ def test_parse_empty_message() -> None:
         parse_sms_body("   ")
 
 
-
 def test_parse_get_missing_keyword() -> None:
     """Tests that GET command missing keyword raises MissingKeywordError."""
     with pytest.raises(MissingKeywordError) as exc_info:
@@ -80,12 +73,10 @@ def test_parse_get_missing_keyword() -> None:
     assert "Keyword is missing" in str(exc_info.value)
 
 
-
 def test_parse_store_missing_keyword() -> None:
     """Tests that STORE command missing keyword raises MissingKeywordError."""
     with pytest.raises(MissingKeywordError):
         parse_sms_body("STORE")
-
 
 
 def test_parse_store_missing_value() -> None:
