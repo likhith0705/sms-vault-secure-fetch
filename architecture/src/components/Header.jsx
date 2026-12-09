@@ -9,15 +9,17 @@ export const Header = ({ activeTab, setActiveTab }) => {
           <div className="header-logo">
             <Database size={24} />
           </div>
-          <h1 className="header-title">SMS Vault</h1>
+          <h1 className="header-title">SMS-Vault</h1>
         </div>
-        <p className="header-subtitle">Serverless SMS-Based Secure Data Retrieval System</p>
+        <p className="header-subtitle">Unified Offline-First Digital Infrastructure Framework</p>
         <div className="tech-badges-list">
           <span className="tech-badge">Python 3.11</span>
           <span className="tech-badge">Google Cloud Run</span>
           <span className="tech-badge">Cloud Firestore</span>
           <span className="tech-badge">Twilio SMS API</span>
           <span className="tech-badge">Webhooks / HTTPS</span>
+          <span className="tech-badge">Research: Transactions · Offline AI · Agriculture</span>
+          <span className="tech-badge">Diagram: Secure-Fetch Prototype</span>
         </div>
       </div>
 
